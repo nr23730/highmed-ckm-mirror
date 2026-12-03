@@ -1,0 +1,82 @@
+﻿archetype (adl_version=1.4; uid=4096c285-88ea-476b-9c69-ced4bb2308f4)
+	openEHR-EHR-CLUSTER.referenz.v0
+
+concept
+	[at0000]	-- Referenz
+language
+	original_language = <[ISO_639-1::de]>
+description
+	original_author = <
+		["name"] = <"Alina Rehberg">
+		["organisation"] = <"Medizinische Hochschule Hannover">
+		["email"] = <"rehberg.alina@mh-hannover.de">
+		["date"] = <"2026-12-02">
+	>
+	details = <
+		["de"] = <
+			language = <[ISO_639-1::de]>
+			purpose = <"Eindeutige Identifikation und Zuordnung wissenschaftlicher Publikationen.">
+			use = <"Verwenden Sie diese Option zur Erfassung von Publikationstiteln, PubMed-IDs und DOI-Kennungen, um auf wissenschaftliche Quellen zu verweisen.">
+			keywords = <"Referenz, Publikation, PubMed-ID, DOI, Literaturquelle, Wissenschaft", ...>
+			misuse = <"Nicht zur Speicherung vollständiger Publikationstexte oder zur Bewertung wissenschaftlicher Inhalte.">
+			copyright = <"© HiGHmed">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 3.0 License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/3.0/.">
+		["custodian_organisation"] = <"HiGHmed">
+		["references"] = <"Derived from: <Add reference to original resource here>">
+		["original_namespace"] = <"org.highmed">
+		["original_publisher"] = <"HiGHmed">
+		["custodian_namespace"] = <"org.highmed">
+		["MD5-CAM-1.0.1"] = <"0C41AE811B5D39CCFFB8739BF2B04EFB">
+		["build_uid"] = <"428a5659-f8e6-4d41-bab7-bc4515e8681a">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	CLUSTER[at0000] matches {    -- Referenz
+		items cardinality matches {1..*; unordered} matches {
+			ELEMENT[at0001] occurrences matches {0..1} matches {    -- Beschreibung / Titel
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0002] occurrences matches {0..*} matches {    -- PubMed-ID
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+			ELEMENT[at0003] occurrences matches {0..*} matches {    -- DOI
+				value matches {
+					DV_TEXT matches {*}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["de"] = <
+			items = <
+				["at0000"] = <
+					text = <"Referenz">
+					description = <"Strukturierte Erfassung bibliografischer und wissenschaftlicher Quellen.">
+				>
+				["at0001"] = <
+					text = <"Beschreibung / Titel">
+					description = <"Freitext zur Bezeichnung oder Beschreibung der Referenz.">
+				>
+				["at0002"] = <
+					text = <"PubMed-ID">
+					description = <"Eine oder mehrere PubMed-Identifikationsnummern (PMID).">
+				>
+				["at0003"] = <
+					text = <"DOI">
+					description = <"Eine oder mehrere DOI-Kennungen zur Identifikation wissenschaftlicher Publikationen.">
+				>
+			>
+		>
+	>
